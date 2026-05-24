@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "references": [
+    { "path": "../1x1-format-core" },
+    { "path": "../1x1-sync-p2p" }
+  ],
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
