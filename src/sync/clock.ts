@@ -36,7 +36,9 @@ export class ClockSync {
 
   get clockOffsetMs(): number {
     if (this._samples.length === 0) return 0;
-    return this._samples.reduce((s, x) => s + x.offset, 0) / this._samples.length;
+    // NTP best-sample: the lowest-RTT sample has the least queuing overhead and
+    // therefore gives the most accurate one-way clock offset estimate.
+    return this._samples.reduce((best, s) => s.rtt < best.rtt ? s : best).offset;
   }
 
   get jitterMs(): number {
