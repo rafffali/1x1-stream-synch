@@ -4,6 +4,8 @@ export { ClockSync } from "./clock.js";
 export type { ClockSample } from "./clock.js";
 export { AdaptiveJitterBuffer } from "./buffer.js";
 export type { BufferedFrame } from "./buffer.js";
+export { TimestampAligner } from "./aligner.js";
+export type { AlignerOptions } from "./aligner.js";
 
 export type SyncEventType = "journal-update" | "media-chunk" | "heartbeat" | "heartbeat-ack" | "ack";
 
